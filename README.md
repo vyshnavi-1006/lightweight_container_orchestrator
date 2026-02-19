@@ -1,15 +1,22 @@
 # Lightweight Container Orchestrator
 
-A minimal Python-based container orchestration tool that leverages Linux **namespaces** and **cgroups** to isolate, monitor, and manage processes efficiently. Designed for learning and experimentation with Linux process isolation and resource management.
+A minimal Python-based container orchestration tool that demonstrates core Linux container primitives using:
+- Namespaces (PID isolation)
+- cgroups v2 (CPU throttling via CFS bandwidth control)
+- Basic restart policy
+- Health monitoring
+
+This project is built for learning low-level container internals similar to how Docker and container runtimes work under the hood.
 
 ---
 
 ## Features
 
-- **Process Isolation**: Uses Linux namespaces (`PID`, `mount`, `network`) to create isolated execution environments for processes.  
-- **Resource Limiting**: Controls CPU and memory usage using cgroups (`cpu.max`, `memory.max`).  
-- **Health Monitoring**: Periodically checks if container processes are alive and restarts them if necessary.  
-- **Lightweight**: Pure Python implementation with minimal dependencies, ideal for learning purposes.
+- **PID Namespace Isolation**: Runs containers in isolated PID namespaces so processes see themselves as PID 1.
+- **Automatic Restart Policy**: Monitors container health and restarts exited containers up to a defined limit.
+- **CPU Resource Limiting (cgroup v2)**: Enforces CPU quotas using cpu.max and attaches processes to a dedicated cgroup.
+- **Health Monitoring**: Periodically checks container liveness and logs status updates.
+- **Automatic Cleanup**: Ensures no orphan or runaway processes remain after container exit.
 
 ---
 
